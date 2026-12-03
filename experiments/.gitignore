@@ -1,0 +1,5 @@
+# downloaded BLiMP files (re-downloaded automatically)
+data/
+# large per-pair / per-token outputs (summary.json and the figures are kept)
+results/**/pairs.csv
+results/**/token_logprobs.jsonl

@@ -1,0 +1,10 @@
+# Extra packages for the experiments (on top of ../requirements.txt).
+torch>=2.1
+numpy
+tokenizers
+matplotlib
+tqdm
+# only needed for --blimp-source hf (the default downloads from GitHub):
+datasets
+# only needed to run the tests with pytest:
+pytest
