@@ -10,6 +10,7 @@ httpcore2==2.17.0
 httpx2==2.17.0
 huggingface_hub==2.5.0
 idna==3.20
+matplotlib==3.11.2
 multiprocess==0.70.19
 numpy==2.4.6
 packaging==26.4
@@ -18,6 +19,7 @@ pyarrow==26.0.1
 python-dateutil==4.0.0
 PyYAML==6.0.4
 tokenizers==0.23.3
+torch==2.15.0
 tqdm==4.70.1
 truststore==0.10.5
 typing_extensions==4.16.0

@@ -1,10 +1,3 @@
-"""Sanity checks for the BLiMP evaluation code. They use small random models, so no checkpoint
-or download is needed. Run from the repository root with either
-
-    python -m pytest experiments/tests
-    python experiments/tests/test_blimp_eval.py
-"""
-
 import sys
 import tempfile
 import warnings

@@ -1,10 +1,3 @@
-"""Shared helpers for the experiments: device selection, tokenizer and checkpoint loading.
-
-The model class lives in ``transformer.py`` at the repository root, so this module puts the
-repository root on ``sys.path`` before importing it. Run the experiment scripts from anywhere;
-paths are resolved relative to the repository.
-"""
-
 from __future__ import annotations
 
 import random

@@ -72,6 +72,8 @@ _KEEP = ("sentence_good", "sentence_bad", "field", "linguistics_term", "UID", "p
 def _normalise_row(row: dict, uid: str, index: int) -> dict:
     out = {k: row.get(k) for k in _KEEP}
     out["UID"] = out["UID"] or uid
+    if out["field"]:
+        out["field"] = out["field"].replace("/", "_")  # BLiMP mixes "syntax/semantics" and "syntax_semantics"
     pair_id = row.get("pair_id", row.get("pairID", index))
     out["pair_id"] = int(pair_id)
     return out

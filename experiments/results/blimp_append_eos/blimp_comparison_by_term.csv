@@ -1,0 +1,15 @@
+linguistics_term,1 epoch,10 epochs
+anaphor_agreement,76.35,87.10
+argument_structure,59.16,65.04
+binding,64.36,68.43
+control_raising,59.72,64.14
+determiner_noun_agreement,62.35,79.82
+ellipsis,31.40,61.05
+filler_gap_dependency,65.21,65.27
+irregular_forms,77.90,84.50
+island_effects,43.83,39.89
+npi_licensing,39.14,52.17
+quantifiers,50.42,48.48
+s-selection,58.75,72.10
+subject_verb_agreement,51.95,59.70
+MEAN (over terms),56.96,65.21

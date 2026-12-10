@@ -47,6 +47,16 @@ CHANCE = "#9c9c9c"
 GRID = "#e6e6e6"
 LABEL_BOX = {"facecolor": "white", "edgecolor": "none", "pad": 0.6}  # keeps dashed lines off the numbers
 
+# One colour per linguistic term, as in the assignment's figures (matplotlib's tab20 palette in the
+# terms' alphabetical order). Fixed per term, so a term keeps its colour in every figure.
+TERM_COLORS = {
+    "anaphor_agreement": "#1f77b4", "argument_structure": "#aec7e8", "binding": "#ff7f0e",
+    "control_raising": "#ffbb78", "determiner_noun_agreement": "#2ca02c", "ellipsis": "#98df8a",
+    "filler_gap_dependency": "#d62728", "irregular_forms": "#ff9896", "island_effects": "#9467bd",
+    "npi_licensing": "#c5b0d5", "quantifiers": "#8c564b", "s-selection": "#c49c94",
+    "subject_verb_agreement": "#e377c2",
+}
+
 
 def pretty_term(term: str) -> str:
     return term.replace("_", " ")
@@ -81,7 +91,7 @@ def plot_by_term(summary: dict, out_path, reference_epoch: int | None = None, ti
 
     fig, ax = plt.subplots(figsize=(10, 5.6))
     y = list(range(len(terms)))
-    ax.barh(y, values, height=0.72, color=BAR_COLOR, zorder=2)
+    ax.barh(y, values, height=0.72, color=[TERM_COLORS.get(t, BAR_COLOR) for t in terms], zorder=2)
     ax.axvline(50, color=CHANCE, linestyle="--", linewidth=1.1, zorder=3)
     ax.axvline(mean, color=TEXT, linestyle="--", linewidth=1.1, zorder=3)
 
@@ -93,9 +103,10 @@ def plot_by_term(summary: dict, out_path, reference_epoch: int | None = None, ti
         ref_vals = [reference.get(t) for t in terms]
         ys = [yy for yy, v in zip(y, ref_vals) if v is not None]
         xs = [v for v in ref_vals if v is not None]
-        ax.scatter(xs, ys, marker="|", s=260, linewidths=2.2, color=TEXT, zorder=4)
+        # a little taller than the bars, so the mark stays visible on dark colours
+        ax.scatter(xs, ys, marker="|", s=420, linewidths=2.2, color=TEXT, zorder=4)
         ref_mean = ASSIGNMENT_REFERENCE_MEAN[reference_epoch]
-        handles.append(Line2D([], [], color=TEXT, marker="|", markersize=13, markeredgewidth=2.2,
+        handles.append(Line2D([], [], color=TEXT, marker="|", markersize=16, markeredgewidth=2.2,
                               linestyle="none",
                               label=f"assignment, {reference_epoch} epoch{'s' if reference_epoch > 1 else ''}"
                                     f" (mean {ref_mean:.1f}%)"))
@@ -173,11 +184,15 @@ def plot_trend(summaries: list[dict], out_path, show_reference: bool = True):
     xs, ys = zip(*pts)
     fig, ax = plt.subplots(figsize=(7, 4.2))
     ax.axhline(50, color=CHANCE, linestyle="--", linewidth=1.1, zorder=1)
-    ax.plot(xs, ys, color=BAR_COLOR, linewidth=2, marker="o", markersize=7, zorder=3, label="our model")
+    # a connecting line only with 3+ checkpoints: two points say nothing about the shape in between
+    line = 2 if len(pts) >= 3 else 0
+    ax.plot(xs, ys, color=BAR_COLOR, linewidth=line, marker="o", markersize=7, zorder=3, label="our model")
     for x, yv in pts:
-        ax.annotate(f"{yv:.1f}", (x, yv), textcoords="offset points", xytext=(0, 8), ha="center",
-                    fontsize=8.5, color=TEXT_SECONDARY)
-    handles = [Line2D([], [], color=BAR_COLOR, linewidth=2, marker="o", markersize=7, label="our model"),
+        ref = ASSIGNMENT_REFERENCE_MEAN.get(x) if show_reference else None
+        below = ref is not None and ref > yv and ref - yv < 4  # keep the label clear of the reference marker
+        ax.annotate(f"{yv:.1f}", (x, yv), textcoords="offset points", xytext=(0, -15 if below else 8),
+                    ha="center", fontsize=8.5, color=TEXT_SECONDARY)
+    handles = [Line2D([], [], color=BAR_COLOR, linewidth=line, marker="o", markersize=7, label="our model"),
                Line2D([], [], color=CHANCE, linestyle="--", linewidth=1.1, label="chance (50%)")]
     if show_reference:
         rx = sorted(ASSIGNMENT_REFERENCE_MEAN)

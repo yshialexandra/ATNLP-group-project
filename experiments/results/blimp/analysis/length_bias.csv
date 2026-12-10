@@ -1,0 +1,9 @@
+run,group,n_pairs,pct
+1 epoch,good shorter,7338,92.53
+1 epoch,same length,51685,57.15
+1 epoch,good longer,7977,13.28
+1 epoch,picks the shorter sentence (when lengths differ),15315,89.51
+10 epochs,good shorter,7338,84.42
+10 epochs,same length,51685,63.28
+10 epochs,good longer,7977,38.35
+10 epochs,picks the shorter sentence (when lengths differ),15315,72.56

@@ -1,0 +1,5 @@
+run,group,n_pairs,pct
+1 epoch,same first token,59068,58.02
+1 epoch,different first token,7932,39.31
+10 epochs,same first token,59068,64.44
+10 epochs,different first token,7932,49.13
